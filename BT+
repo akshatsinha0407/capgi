@@ -83,3 +83,41 @@ class Solution {
         return 1+Math.max(left,right);
     }
 }
+
+class Solution {
+    public boolean isBalanced(TreeNode root) {
+        if(dfs(root)==-1)return false;
+        return true;
+    }
+    public int dfs(TreeNode root ){
+        if(root == null ) return 0;
+        int left = dfs(root.left);
+        int right = dfs(root.right);
+        if(Math.abs(left-right)>1)return -1;
+        if(left==-1 || right==-1)return-1;
+        return 1+Math.max(left,right);
+
+    }
+}
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if(p==null && q==null)return true;
+        if(p==null || q==null)return false;
+        if(p.val != q.val) return false;
+        return isSameTree(p.left,q.left) &&  isSameTree(p.right,q.right);
+    }
+}
+class Solution {
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if(subRoot == null) return true;
+        if(root == null ) return false;
+        if(isSameTree(root , subRoot)) return true;
+        return isSubtree(root.left,subRoot) || isSubtree(root.right,subRoot);
+    }
+    public boolean isSameTree(TreeNode p , TreeNode q){
+        if(p == null && q== null) return true;
+        if(p==null || q==null) return false;
+        if(p.val != q.val) return false;
+        return isSameTree(p.left,q.left) && isSameTree(p.right,q.right);
+    }
+}

@@ -155,3 +155,103 @@ class Solution {
         return root;
     }
 }
+class Solution {
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> list = new ArrayList<>();
+        Queue<TreeNode>q= new LinkedList<>();
+        if(root == null)return list;
+        q.offer(root);
+        while(!q.isEmpty()){
+            int size =q.size();
+            ArrayList<Integer> level = new ArrayList<>();
+            for(int i=0;i<size;i++){
+                TreeNode curr=q.poll();
+                level.add(curr.val);
+                if(curr.left != null) q.offer(curr.left);
+                if(curr.right != null)q.offer(curr.right);
+            }
+            list.add(level);
+        }
+        return list;
+    }
+}
+class Solution {
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> list = new ArrayList<>();
+        Queue<TreeNode> q= new LinkedList<>();
+        if(root == null) return list;
+        q.offer(root);
+        while(!q.isEmpty()){
+            int size=q.size();
+            for(int i=0;i<size;i++){
+                TreeNode curr = q.poll();
+                if(i==size-1)list.add(curr.val);
+                if(curr.left != null)q.offer(curr.left);
+                if(curr.right != null)q.offer(curr.right);
+            }
+        }
+        return list;
+    }
+}
+
+class Solution {
+    public int goodNodes(TreeNode root) {
+        return dfs(root,Integer.MIN_VALUE);
+    }
+    public int dfs(TreeNode root, int max){
+        if(root == null) return 0;
+        int cnt=0;
+        if(root.val>=max)cnt=1;
+        max=Math.max(max,root.val);
+        cnt+=dfs(root.left,max);
+        cnt+=dfs(root.right,max);
+        return cnt;
+    }
+}
+class Solution {
+    public boolean isValidBST(TreeNode root) {
+ 
+     return valid(root,Long.MIN_VALUE,Long.MAX_VALUE);   
+    }
+    public boolean valid(TreeNode root , long min,long max){
+            if(root == null)return true;
+            if(min>=root.val || max<=root.val)return false;
+            return valid(root.left,min,root.val)&&
+                   valid(root.right,root.val,max);
+    }
+}
+class Solution {
+    int cnt=0;
+    int ans=0;
+    public int kthSmallest(TreeNode root, int k) {
+        inorder(root,k);
+        return ans;
+    }
+    public void inorder(TreeNode root, int k){
+        if(root==null || cnt==k)return ;
+        inorder(root.left,k);
+        if(cnt==k)return ;
+        cnt++;
+        if(cnt==k){
+            ans=root.val;
+            return;
+        }
+        inorder(root.right,k);
+    }
+}
+class Solution {
+    int prest=0;
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return build(preorder , inorder , 0,inorder.length-1);
+    }
+    public TreeNode build(int[]preorder,int[]inorder,int st,int end){
+        if(st>end)return null;
+        int val =preorder[prest++];
+        TreeNode node = new TreeNode(val);
+        int mid=st;
+        while(inorder[mid]!=val)mid++;
+        node.left=build(preorder,inorder,st,mid-1);
+        node.right=build(preorder,inorder,mid+1,end);
+        return node;
+    }
+}
